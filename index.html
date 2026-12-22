@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alexandre Galke — The Curiosity Observatory</title>
+  <meta name="description" content="Alexandre Galke, 17, from Maintal near Frankfurt. Privacy-first software in Rust and TypeScript, plus one mind-blowing science Short every day.">
+  <meta name="theme-color" content="#0A1014">
+  <link rel="canonical" href="https://indar-beurre.github.io/observatory/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Alexandre Galke — The Curiosity Observatory">
+  <meta property="og:description" content="Six specimens in orbit: VoxForge, Rill, Dynamite Island, Beurre, ModelBench and MindBlown Facts.">
+  <meta property="og:url" content="https://indar-beurre.github.io/observatory/">
+  <meta property="og:image" content="https://indar-beurre.github.io/observatory/assets/poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alexandre Galke",
+    "url": "https://indar-beurre.github.io/observatory/",
+    "jobTitle": ["Student", "Developer", "Creator"],
+    "description": "17-year-old student in Maintal, Germany. Builds privacy-first native apps and AI developer tooling, and publishes the daily science channel MindBlown Facts.",
+    "address": { "@type": "PostalAddress", "addressLocality": "Maintal", "addressCountry": "DE" },
+    "sameAs": [
+      "https://github.com/INDAR-Beurre",
+      "https://www.youtube.com/@MindBlownFactDaily"
+    ],
+    "knowsLanguage": ["fr", "de", "en", "ru"]
+  }
+  </script>
+</head>
+<body data-mode="observatory" data-gl="loading">
+  <a class="skip" href="#work">Skip to work</a>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Alexandre Galke — back to top">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-24 16 16)"/>
+        <circle cx="16" cy="16" r="4.2" fill="currentColor"/>
+        <circle cx="26" cy="9.5" r="2.3" fill="#D9FF57"/>
+      </svg>
+      <span class="brand__name">Alexandre Galke</span>
+      <span class="brand__sep" aria-hidden="true">/</span>
+      <span class="brand__sub">Observatory</span>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#signal">Signal</a>
+      <a href="#notebook">Notebook</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="topctrl">
+      <button class="ctrl" id="sound-btn" type="button" aria-pressed="false">Sound <span id="sound-state">off</span></button>
+      <button class="ctrl ctrl--mode" id="mode-btn" type="button" aria-pressed="false" title="Switch between the 3D observatory and the plain HTML index">Index</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ══════════════ OBSERVATORY HERO ══════════════ -->
+    <section class="stage" id="observatory" aria-label="The Curiosity Observatory — interactive 3D hero">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="stage__poster" id="poster" aria-hidden="true"></div>
+      <div class="stage__scrim" aria-hidden="true"></div>
+      <div class="labels" id="labels" aria-hidden="true"></div>
+
+      <div class="hero">
+        <p class="hero__kicker">Maintal, Germany <span>·</span> Terminale <span>·</span> Maths &amp; NSI</p>
+        <h1 class="hero__title"><span>Alexandre</span><span>Galke</span></h1>
+        <p class="hero__role">Student <i>/</i> Developer <i>/</i> Creator</p>
+        <p class="hero__lede">I build privacy-first software in Rust and TypeScript, and publish one mind-blowing science fact every day.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#work">See the work</a>
+          <button class="textlink" type="button" data-open="voxforge">Open the VoxForge case file <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+
+      <div class="hud" aria-hidden="true"><span class="hud__dot"></span>Maintal <b id="clock">--:--</b></div>
+      <p class="fig" aria-hidden="true">Fig. 1 — The Curiosity Observatory · Click a specimen to open it</p>
+
+      <div class="rail" role="group" aria-label="Specimens in orbit">
+        <button type="button" data-open="voxforge"><b>VoxForge</b><span>Dictation</span></button>
+        <button type="button" data-open="rill"><b>Rill</b><span>Browser</span></button>
+        <button type="button" data-open="dynamite"><b>Dynamite Island</b><span>Wayland panel</span></button>
+        <button type="button" data-open="beurre"><b>Beurre</b><span>Coding harness</span></button>
+        <button type="button" data-open="modelbench"><b>ModelBench</b><span>LLM leaderboard</span></button>
+        <button type="button" data-open="facts"><b>MindBlown Facts</b><span>Daily Shorts</span></button>
+      </div>
+    </section>
+
+    <!-- ══════════════ INDEX MASTHEAD (index mode only) ══════════════ -->
+    <section class="index-mast" id="index-mast" data-theme="dark" aria-label="Index introduction">
+      <p class="index-mast__note">Index view — plain HTML, no WebGL, no animation.</p>
+      <h1 class="index-mast__title">Alexandre Galke</h1>
+      <p class="index-mast__role">Student <i>/</i> Developer <i>/</i> Creator — Maintal, Germany</p>
+      <p class="index-mast__lede">I build privacy-first software in Rust and TypeScript, and publish one mind-blowing science fact every day. Six projects are listed below, with screenshots and links.</p>
+      <div class="index-mast__actions">
+        <a class="btn" href="#work">See the work</a>
+        <button class="textlink" type="button" id="open-3d">Open the 3D observatory <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <!-- ══════════════ WORK ══════════════ -->
+    <section class="paper work" id="work" data-theme="light">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 class="sec-title">Six specimens,<br>still in orbit.</h2>
+          <p class="sec-lede">Everything here was built between June and December 2026, in the evenings and between school days. Each case file says what it is, what is inside and what I took from it — no invented clients, no borrowed awards.</p>
+        </header>
+
+        <div class="work-list">
+          <article class="work-row">
+            <div class="work-row__head">
+              <p class="work-row__kind">Desktop app · 2026</p>
+              <h3 class="work-row__title">VoxForge</h3>
+            </div>
+            <p class="work-row__desc">Hold a key, speak, release. Whisper runs on your machine and the text lands in whatever app has focus — no cloud, no account.</p>
+            <p class="work-row__stack">Rust · Tauri 2 · TypeScript · whisper.cpp</p>
+            <div class="work-row__actions">
+              <button class="rowlink" type="button" data-open="voxforge">Case file <span aria-hidden="true">→</span></button>
+              <a href="https://github.com/INDAR-Beurre/voxforge" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="work-row">
+            <div class="work-row__head">
+              <p class="work-row__kind">Desktop app · 2026</p>
+              <h3 class="work-row__title">Rill</h3>
+            </div>
+            <p class="work-row__desc">A small, quiet browser for Linux. Tabs down the left, the page on the right, and WebKitGTK underneath — no Chromium, no Electron.</p>
+            <p class="work-row__stack">Rust · GTK 3 · WebKitGTK 4.1 · SQLite</p>
+            <div class="work-row__actions">
+              <button class="rowlink" type="button" data-open="rill">Case file <span aria-hidden="true">→</span></button>
+              <a href="https://github.com/INDAR-Beurre/Rill" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="work-row">
+            <div class="work-row__head">
+              <p class="work-row__kind">Wayland panel · 2026</p>
+              <h3 class="work-row__title">Dynamite Island</h3>
+            </div>
+            <p class="work-row__desc">A Dynamic Island for MangoWM in pure Rust: a full set of panels wired into the black pill — control centre, notifications, music, calendar, clipboard, launcher and more — with no GTK or QML inside the island, and 36.39 MB peak RSS measured under use.</p>
+            <p class="work-row__stack">Rust · Wayland · wlr-layer-shell · D-Bus</p>
+            <div class="work-row__actions">
+              <button class="rowlink" type="button" data-open="dynamite">Case file <span aria-hidden="true">→</span></button>
+              <a href="https://github.com/INDAR-Beurre/dynamite-island" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="work-row">
+            <div class="work-row__head">
+              <p class="work-row__kind">Developer tool · 2026</p>
+              <h3 class="work-row__title">Beurre</h3>
+            </div>
+            <p class="work-row__desc">An agentic coding harness for the terminal with interactive steering, live reasoning telemetry and a multi-model relay gateway. The repo reports 878 passing tests.</p>
+            <p class="work-row__stack">TypeScript · Bun · Cloudflare relay gateway</p>
+            <div class="work-row__actions">
+              <button class="rowlink" type="button" data-open="beurre">Case file <span aria-hidden="true">→</span></button>
+              <a href="https://github.com/INDAR-Beurre/beurre" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="work-row">
+            <div class="work-row__head">
+              <p class="work-row__kind">Web app · 2026</p>
+              <h3 class="work-row__title">ModelBench</h3>
+            </div>
+            <p class="work-row__desc">Upload generated web projects, host them on GitHub, let an LLM judge rank them, and compare every model on the same prompt.</p>
+            <p class="work-row__stack">Next.js 14 · TypeScript · Groq / xAI Grok</p>
+            <div class="work-row__actions">
+              <button class="rowlink" type="button" data-open="modelbench">Case file <span aria-hidden="true">→</span></button>
+              <a href="https://github.com/INDAR-Beurre/modelbench" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="work-row">
+            <div class="work-row__head">
+              <p class="work-row__kind">YouTube channel · since Nov 2026</p>
+              <h3 class="work-row__title">MindBlown Facts</h3>
+            </div>
+            <p class="work-row__desc">One mind-blowing science fact a day — space, your body and your brain. Sixty Shorts published since 9 November 2026.</p>
+            <p class="work-row__stack">Research · scripting · short-form video</p>
+            <div class="work-row__actions">
+              <button class="rowlink" type="button" data-open="facts">Case file <span aria-hidden="true">→</span></button>
+              <a href="https://www.youtube.com/@MindBlownFactDaily" target="_blank" rel="noopener">YouTube <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="drawer">
+          <h3 class="drawer__title">Also in the drawer</h3>
+          <ul class="drawer__list">
+            <li><a href="https://github.com/INDAR-Beurre/qwen-bridge" target="_blank" rel="noopener">qwen-bridge</a> — OpenAI-compatible Node.js bridge for Qwen models via the Qwen Code CLI or Alibaba Cloud Model Studio.</li>
+            <li><a href="https://github.com/INDAR-Beurre/static-dictation" target="_blank" rel="noopener">static-dictation</a> — Rust dictation through Groq’s <code>whisper-large-v3-turbo</code>; no window, about 3.4 MiB.</li>
+            <li><a href="https://github.com/INDAR-Beurre/ForgeRoom" target="_blank" rel="noopener">ForgeRoom</a> — desktop workspace for AI-assisted development with Tauri 2, SvelteKit and TypeScript.</li>
+            <li><a href="https://github.com/INDAR-Beurre/infinite-html-gallery" target="_blank" rel="noopener">infinite-html-gallery</a> — inside-out spherical Three.js gallery of personal HTML pages.</li>
+            <li><a href="https://github.com/INDAR-Beurre/Banana" target="_blank" rel="noopener">Banana</a> — “Banana Lux”, a Next.js 15 luxury storefront demo.</li>
+            <li><a href="https://github.com/INDAR-Beurre/Opal" target="_blank" rel="noopener">Opal</a> — a Flutter YouTube Music client.</li>
+          </ul>
+          <p class="drawer__more"><a href="https://github.com/INDAR-Beurre?tab=repositories" target="_blank" rel="noopener">All public repositories on GitHub <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ SIGNAL ══════════════ -->
+    <section class="ink signal" id="signal" data-theme="dark">
+      <div class="wrap signal__grid">
+        <div class="signal__copy">
+          <h2 class="sec-title sec-title--light">One fact,<br>every day.</h2>
+          <p class="signal__lede">MindBlown Facts is a daily YouTube Shorts channel: one surprising science or psychology fact, written and published for a vertical screen. It went live on 9 November 2026 — sixty Shorts later, it is the most regular creative habit I have.</p>
+          <dl class="facts-inline">
+            <div><dt>Shorts published</dt><dd>60</dd></div>
+            <div><dt>Publishing since</dt><dd>9 Nov 2026</dd></div>
+            <div><dt>Cadence</dt><dd>Daily</dd></div>
+          </dl>
+          <a class="btn btn--lime" href="https://www.youtube.com/@MindBlownFactDaily" target="_blank" rel="noopener">Open the channel <span aria-hidden="true">↗</span></a>
+          <p class="signal__fine">Titles below are real uploads from the channel. Thumbnails are its own.</p>
+        </div>
+
+        <div class="shorts">
+          <a class="short" href="https://www.youtube.com/shorts/TUfE_1kytkM" target="_blank" rel="noopener">
+            <img src="assets/shorts/coldest.jpg" alt="MindBlown Facts Short: a glowing galaxy with the line 'The cosmic microwave background filling the universe is warmer at about 2.7 Kelvin'." width="576" height="1024" loading="lazy">
+            <span class="short__meta"><b>The Coldest Place Known Is Colder Than Space Itself</b><i>2 Dec 2026 · #space</i></span>
+          </a>
+          <a class="short short--offset" href="https://www.youtube.com/shorts/YjSRYqpYlFI" target="_blank" rel="noopener">
+            <img src="assets/shorts/galaxy.jpg" alt="MindBlown Facts Short: distant towers in blue-green fog with the line 'The Galaxy Has Not Finished One Year Since Humans Appeared'." width="576" height="1024" loading="lazy">
+            <span class="short__meta"><b>The Galaxy Has Not Finished One Year Since Humans Appeared</b><i>4 Dec 2026 · #space</i></span>
+          </a>
+          <a class="short" href="https://www.youtube.com/shorts/o8pmQEAEb4A" target="_blank" rel="noopener">
+            <img src="assets/shorts/insult.jpg" alt="MindBlown Facts Short: a lone figure walking between dark city towers with the line 'Evolution may have favored brains that treated threats as urgent'." width="576" height="1024" loading="lazy">
+            <span class="short__meta"><b>One Insult Can Outweigh Ten Compliments</b><i>7 Dec 2026 · #psychology</i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ NOTEBOOK ══════════════ -->
+    <section class="paper notebook" id="notebook" data-theme="light">
+      <div class="wrap notebook__grid">
+        <div class="notebook__aside">
+          <h2 class="sec-title">About<br>Alexandre.</h2>
+          <p class="notebook__langs" aria-label="Languages">French <span>·</span> German <span>·</span> English <span>·</span> basic Russian</p>
+          <div class="monogram" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1"/>
+              <circle cx="100" cy="100" r="76" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5"/>
+              <ellipse cx="100" cy="100" rx="92" ry="30" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-28 100 100)"/>
+              <ellipse cx="100" cy="100" rx="92" ry="30" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(32 100 100)"/>
+              <circle cx="100" cy="100" r="26" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="176" cy="58" r="5" fill="#8f9f1f"/>
+              <text x="100" y="107" text-anchor="middle" font-size="22" font-weight="700" letter-spacing="-1" fill="currentColor">AG</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="notebook__body">
+          <p class="lede-para">I’m Alexandre Galke, 17, from Maintal just outside Frankfurt. I’m Franco-German, in my final year at the Lycée Français Victor Hugo in Frankfurt, and I spend the time between school and football building small software tools and posting a daily science Short.</p>
+          <p>My school track is the AbiBac — the French Baccalauréat and the German Abitur together. My specialities are mathematics and NSI (computer science), and both diplomas are planned for July 2027. Before Frankfurt I was at the Lycée Français de Zurich from 2017 to 2024. I speak French and German fluently, English well, and enough Russian to be polite.</p>
+          <p>In the summer of 2025 I spent four weeks at Nord-Micro in Frankfurt, working on ventilation and pressurisation assemblies for aircraft, safety checks and technical documentation. It was my first long look at engineering where a mistake is not a metaphor.</p>
+          <p>Outside school and code: football, game development and a Linux install I keep tweaking. Most of what I know about Rust, TypeScript and shipping software comes from the projects above.</p>
+
+          <h3 class="sub">The short version</h3>
+          <dl class="fact-table">
+            <div><dt>Based</dt><dd>Maintal, Hesse, Germany</dd></div>
+            <div><dt>School</dt><dd>Lycée Français Victor Hugo, Frankfurt — Terminale, specialities Mathematics &amp; NSI</dd></div>
+            <div><dt>Diplomas</dt><dd>French Baccalauréat + German Abitur (AbiBac), planned July 2027</dd></div>
+            <div><dt>Before</dt><dd>Lycée Français de Zurich, 2017–2024</dd></div>
+            <div><dt>Languages</dt><dd>French C1 · German C1 · English B2 · Russian (basic)</dd></div>
+            <div><dt>Summer 2025</dt><dd>Four-week internship at Nord-Micro, Frankfurt — aircraft ventilation &amp; pressurisation assemblies, safety checks, technical documentation</dd></div>
+          </dl>
+
+          <h3 class="sub">Toolbox</h3>
+          <p class="tools">Rust <span>·</span> Tauri 2 <span>·</span> TypeScript <span>·</span> Bun <span>·</span> Next.js <span>·</span> GTK 3 / WebKitGTK <span>·</span> Wayland <span>·</span> Three.js <span>·</span> Python <span>·</span> Linux (Arch) <span>·</span> Git &amp; GitHub <span>·</span> Docker <span>·</span> Cloudflare Workers <span>·</span> Supabase / PostgreSQL</p>
+
+          <h3 class="sub">So far</h3>
+          <ol class="timeline">
+            <li><span class="timeline__year">2017–2024</span><p>Pupil at the Lycée Français de Zurich.</p></li>
+            <li><span class="timeline__year">2024</span><p>Moves to Frankfurt and joins the Lycée Français Victor Hugo.</p></li>
+            <li><span class="timeline__year">2025</span><p>Four-week internship at Nord-Micro: aircraft ventilation and pressurisation assemblies.</p></li>
+            <li><span class="timeline__year">2026</span><p>Builds and publishes VoxForge, ModelBench, Beurre, Dynamite Island and Rill; launches MindBlown Facts on 9 November.</p></li>
+            <li><span class="timeline__year">2027</span><p>Baccalauréat and Abitur, planned for July.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ CONTACT ══════════════ -->
+    <section class="ink contact" id="contact" data-theme="dark">
+      <div class="wrap">
+        <h2 class="contact__title">Send a <span>signal.</span></h2>
+        <p class="contact__lede">For internships, school projects, open-source questions or just a better science fact: email is the surest way to reach me.</p>
+        <a class="contact__mail" href="mailto:alexandre.galke@gmail.com">alexandre.galke@gmail.com</a>
+        <ul class="contact__links">
+          <li><a href="https://github.com/INDAR-Beurre" target="_blank" rel="noopener"><b>GitHub</b><span>INDAR-Beurre — 22 public repositories</span><i aria-hidden="true">↗</i></a></li>
+          <li><a href="https://www.youtube.com/@MindBlownFactDaily" target="_blank" rel="noopener"><b>YouTube</b><span>MindBlown Facts — a Short every day</span><i aria-hidden="true">↗</i></a></li>
+          <li><a href="mailto:alexandre.galke@gmail.com"><b>Email</b><span>alexandre.galke@gmail.com</span><i aria-hidden="true">→</i></a></li>
+        </ul>
+        <footer class="foot">
+          <p>© <span id="year">2026</span> Alexandre Galke · Maintal, Germany</p>
+          <p>Built by hand with Three.js. No templates, no trackers, no cookies.</p>
+          <a href="#top">Back to the top <span aria-hidden="true">↑</span></a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════ CASE FILE DIALOG ══════════════ -->
+  <dialog class="casefile" id="casefile" aria-labelledby="case-title">
+    <div class="casefile__grid">
+      <button class="casefile__stage" id="case-back" type="button" aria-label="Close case file and return to the observatory">
+        <span class="casefile__hint"><span aria-hidden="true">←</span> Back to the observatory <kbd>Esc</kbd></span>
+      </button>
+      <article class="sheet" id="sheet"></article>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">This page works without JavaScript: the index, case summaries, links and contact details are all below. The 3D observatory and case-file overlays need JavaScript.</div>
+  </noscript>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" fill="none">
+  <defs>
+    <radialGradient id="g-core" cx="42%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#F2EBDD" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#F2EBDD" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- outer bezel -->
+  <circle cx="260" cy="260" r="248" stroke="#C6A15B" stroke-opacity=".55" stroke-width="1.5"/>
+  <circle cx="260" cy="260" r="232" stroke="#C6A15B" stroke-opacity=".3" stroke-width="1" stroke-dasharray="2 7"/>
+  <!-- degree ticks -->
+  <g stroke="#C6A15B" stroke-opacity=".6" stroke-width="1.6">
+    <path d="M260 12v14M260 494v14M12 260h14M494 260h14"/>
+    <path d="M435.8 84.2l-9.9 9.9M84.2 435.8l9.9-9.9M435.8 435.8l-9.9-9.9M84.2 84.2l9.9 9.9"/>
+  </g>
+  <!-- orbits -->
+  <g stroke="#C6A15B" stroke-width="1.6">
+    <ellipse cx="260" cy="260" rx="214" ry="78" transform="rotate(-27 260 260)" stroke-opacity=".8"/>
+    <ellipse cx="260" cy="260" rx="176" ry="62" transform="rotate(34 260 260)" stroke-opacity=".5" stroke-dasharray="3 8"/>
+  </g>
+  <!-- specimen beads -->
+  <circle cx="446" cy="152" r="9" fill="#D9FF57"/>
+  <circle cx="70" cy="196" r="7" fill="#0A1014" stroke="#C6A15B" stroke-width="2.4"/>
+  <circle cx="332" cy="418" r="6" fill="#C6A15B"/>
+  <circle cx="168" cy="108" r="5.5" fill="#C6A15B"/>
+  <!-- central globe -->
+  <circle cx="260" cy="260" r="62" fill="#0A1014"/>
+  <circle cx="260" cy="260" r="62" stroke="#F2EBDD" stroke-opacity=".8" stroke-width="1.8"/>
+  <circle cx="260" cy="260" r="62" fill="url(#g-core)"/>
+  <ellipse cx="260" cy="260" rx="62" ry="22" stroke="#C6A15B" stroke-opacity=".85" stroke-width="1.4"/>
+  <ellipse cx="260" cy="260" rx="26" ry="62" stroke="#C6A15B" stroke-opacity=".6" stroke-width="1.3"/>
+  <path d="M198 260h124M260 198v124" stroke="#C6A15B" stroke-opacity=".45" stroke-width="1.2"/>
+  <!-- equator accent -->
+  <ellipse cx="260" cy="260" rx="88" ry="30" transform="rotate(-27 260 260)" stroke="#D9FF57" stroke-opacity=".85" stroke-width="1.6" stroke-dasharray="1 9" stroke-linecap="round"/>
+  <!-- crosshair -->
+  <path d="M260 30v56M260 434v56M30 260h56M434 260h56" stroke="#F2EBDD" stroke-opacity=".28" stroke-width="1.2"/>
+  <!-- stars -->
+  <g fill="#F2EBDD">
+    <circle cx="104" cy="96" r="2.2" opacity=".85"/>
+    <circle cx="420" cy="330" r="2" opacity=".7"/>
+    <circle cx="452" cy="262" r="1.8" opacity=".55"/>
+    <circle cx="146" cy="392" r="2.4" opacity=".7"/>
+    <circle cx="330" cy="64" r="1.8" opacity=".6"/>
+    <circle cx="62" cy="306" r="1.6" opacity=".5"/>
+    <circle cx="392" cy="440" r="1.6" opacity=".5"/>
+    <circle cx="212" cy="44" r="1.5" opacity=".55"/>
+  </g>
+  <g fill="#C6A15B">
+    <circle cx="88" cy="256" r="1.6" opacity=".8"/>
+    <circle cx="396" cy="108" r="1.8" opacity=".8"/>
+    <circle cx="478" cy="330" r="1.5" opacity=".7"/>
+    <circle cx="204" cy="474" r="1.8" opacity=".7"/>
+  </g>
+</svg>
