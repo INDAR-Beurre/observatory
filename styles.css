@@ -830,30 +830,14 @@ body.case-open .labels { display: none; }
   text-transform: uppercase;
 }
 .contact__title span { color: var(--brass); }
-.contact__lede { max-width: 46ch; margin-bottom: 34px; color: var(--clay); font-size: 19px; line-height: 1.6; }
-.contact__mail {
-  display: inline-block;
-  margin-bottom: clamp(48px, 7vw, 92px);
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--brass);
-  color: var(--paper);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(25px, 4.6vw, 64px);
-  line-height: 1.05;
-  letter-spacing: -.03em;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-  transition: color .25s, border-color .25s;
-}
-.contact__mail:hover { color: var(--signal); border-color: var(--signal); }
+.contact__lede { max-width: 52ch; margin-bottom: 40px; color: var(--clay); font-size: 19px; line-height: 1.6; }
 
 .contact__links {
   list-style: none;
   padding: 0;
   margin-bottom: clamp(50px, 7vw, 92px);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid rgba(198, 161, 91, .35);
 }
 .contact__links li { border-bottom: 1px solid rgba(198, 161, 91, .35); }
@@ -1399,7 +1383,6 @@ body[data-mode="index"] .casefile[open] .sheet { animation: sheetIndexIn .5s var
 
   .contact__title { margin-bottom: 20px; font-size: clamp(54px, 16vw, 84px); }
   .contact__lede { margin-bottom: 26px; font-size: 16.5px; }
-  .contact__mail { margin-bottom: 46px; font-size: clamp(21px, 6.4vw, 30px); }
   .contact__links { grid-template-columns: 1fr; margin-bottom: 48px; }
   .contact__links li + li { border-left: 0; }
   .contact__links a, .contact__links li + li a { padding: 20px 0; }
